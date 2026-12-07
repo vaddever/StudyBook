@@ -296,6 +296,11 @@ body.on-asg .summary{display:none}
 .cvt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#cvOut{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #prnHost{display:none}
 @media print{body.prn>*:not(#prnHost){display:none!important}body.prn #prnHost{display:block}body.prn::before{display:none}@page{margin:14mm}#prnHost .sheet{box-shadow:none;max-width:none;padding:0}#prnHost .tp-poster header{margin:0 0 22px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.sheet p{white-space:normal}.sheet table{border-collapse:collapse;width:100%;margin:.6em 0}.sheet td{border:1px solid #999;padding:6px;min-width:40px}.sheet ul,.sheet ol{margin:0 0 .7em;padding-inline-start:1.6em}
+#ed,#aT{outline:0}#ed{min-height:320px}#ed:empty:before,#aT:empty:before{content:attr(data-ph);color:#9aa}
+.tb{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:6;background:var(--paper);padding:6px 0 10px}
+.tb button,.tb label{min-width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;display:grid;place-items:center;padding:0 8px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body class="on-list">
@@ -1642,8 +1647,8 @@ $("#importFile").onchange=e=>{
 };
 
 /* ---------- Assignments + file converter ---------- */
-Object.assign(I18N.en,{a_tab:"Assignments",a_new:"+ New assignment",a_conv:"File converter",a_list:"My assignments",a_empty:"No assignments yet. Start one, then type or upload a PDF / Word file.",a_title:"Title",a_up:"Upload PDF / Word / picture",a_pm0:"Text only",a_pm1:"Text + every page picture",a_pm2:"Page pictures only",a_pm3:"Smart: keep pictures & graphics",a_prev:"Preview",a_h:"Heading",a_p:"Text",a_l:"List",a_i:"Picture",a_pdf:"PDF / Print",a_del:"Delete this assignment?",a_busy:"Working…",a_fail:"Couldn't read this file",a_c1:"PDF → Word",a_c2:"Word → PDF",a_c3:"Pictures → PDF",a_c4:"PDF → Pictures",a_c5:"PDF → Text",a_c6:"Convert a picture",a_go:"Convert",a_dl:"Download",a_tpl:["Classic","Modern","Essay","Colourful","Lab report","Notes"],a_ph:"Write here…",a_hint:"Word files keep their pictures. For PDFs, “Smart” adds a picture of any page that has graphics.",a_hint2:"Everything converts on your device — files are not uploaded."});
-Object.assign(I18N.dv,{a_tab:"އެސައިންމަންޓް",a_new:"+ އާ އެސައިންމަންޓް",a_conv:"ފައިލް ބަދަލުކުރާ",a_list:"އަހަރެންގެ އެސައިންމަންޓްތައް",a_empty:"އަދި އެސައިންމަންޓެއް ނެތް. އާ އެއް ފަށާ، ލިޔުއްވާ ނުވަތަ PDF / Word ފައިލެއް އަޕްލޯޑްކުރޭ.",a_title:"ސުރުޚީ",a_up:"PDF / Word / ފޮޓޯ އަޕްލޯޑްކުރޭ",a_pm0:"ލިޔުން ހަމައެކަނި",a_pm1:"ލިޔުމާއި ކޮންމެ ޕޭޖުގެ ފޮޓޯ",a_pm2:"ޕޭޖުގެ ފޮޓޯ ހަމައެކަނި",a_pm3:"ސްމާޓް: ފޮޓޯ ގްރަފިކްސް ބެހެއްޓޭ",a_prev:"ޕްރިވިއު",a_h:"ސުރުޚީ",a_p:"ލިޔުން",a_l:"ލިސްޓް",a_i:"ފޮޓޯ",a_pdf:"PDF / ޕްރިންޓް",a_del:"މި އެސައިންމަންޓް ފޮހެލަންތޯ؟",a_busy:"މަސައްކަތްކުރަނީ…",a_fail:"މި ފައިލް ކިޔޭކަށް ނެތް",a_c1:"PDF → Word",a_c2:"Word → PDF",a_c3:"ފޮޓޯ → PDF",a_c4:"PDF → ފޮޓޯ",a_c5:"PDF → ލިޔުން",a_c6:"ފޮޓޯ ބަދަލުކުރޭ",a_go:"ބަދަލުކުރޭ",a_dl:"ޑައުންލޯޑް",a_tpl:["ކްލާސިކް","މޮޑަރން","އެސޭ","ކުލަވަރު","ލެބް ރިޕޯޓް","ނޯޓްސް"],a_ph:"މިތާނގައި ލިޔޭ…",a_hint:"Word ފައިލްގެ ފޮޓޯ ބެހެއްޓޭނެ. PDF އަށް “ސްމާޓް” ހޮވައިފިނަމަ ގްރަފިކްސް ހުރި ޕޭޖުގެ ފޮޓޯވެސް އެއްކުރެވޭނެ.",a_hint2:"ހުރިހާ ބަދަލުތަކެއް ކުރެވެނީ ތިބާގެ ޑިވައިސްގައި. ފައިލް އަޕްލޯޑެއް ނުކުރެވޭ."});
+Object.assign(I18N.en,{a_tab:"Assignments",a_new:"+ New assignment",a_conv:"File converter",a_list:"My assignments",a_empty:"No assignments yet. Start one, then type or upload a PDF / Word file.",a_title:"Title",a_up:"Upload PDF / Word / picture",a_pm0:"Text only",a_pm1:"Text + every page picture",a_pm2:"Page pictures only",a_pm3:"Text + pictures of pages with photos",a_prev:"Preview",a_h:"Heading",a_p:"Text",a_l:"List",a_i:"Picture",a_pdf:"PDF / Print",a_del:"Delete this assignment?",a_busy:"Working…",a_fail:"Couldn't read this file",a_c1:"PDF → Word",a_c2:"Word → PDF",a_c3:"Pictures → PDF",a_c4:"PDF → Pictures",a_c5:"PDF → Text",a_c6:"Convert a picture",a_go:"Convert",a_dl:"Download",a_tpl:["Classic","Modern","Essay","Colourful","Lab report","Notes"],a_ph:"Write here…",a_hint:"Word files keep their pictures. Scanned PDFs have no text, so they come in as page pictures.",a_hint2:"Everything converts on your device — files are not uploaded."});
+Object.assign(I18N.dv,{a_tab:"އެސައިންމަންޓް",a_new:"+ އާ އެސައިންމަންޓް",a_conv:"ފައިލް ބަދަލުކުރާ",a_list:"އަހަރެންގެ އެސައިންމަންޓްތައް",a_empty:"އަދި އެސައިންމަންޓެއް ނެތް. އާ އެއް ފަށާ، ލިޔުއްވާ ނުވަތަ PDF / Word ފައިލެއް އަޕްލޯޑްކުރޭ.",a_title:"ސުރުޚީ",a_up:"PDF / Word / ފޮޓޯ އަޕްލޯޑްކުރޭ",a_pm0:"ލިޔުން ހަމައެކަނި",a_pm1:"ލިޔުމާއި ކޮންމެ ޕޭޖުގެ ފޮޓޯ",a_pm2:"ޕޭޖުގެ ފޮޓޯ ހަމައެކަނި",a_pm3:"ލިޔުމާއި ފޮޓޯ ހުރި ޕޭޖުގެ ފޮޓޯ",a_prev:"ޕްރިވިއު",a_h:"ސުރުޚީ",a_p:"ލިޔުން",a_l:"ލިސްޓް",a_i:"ފޮޓޯ",a_pdf:"PDF / ޕްރިންޓް",a_del:"މި އެސައިންމަންޓް ފޮހެލަންތޯ؟",a_busy:"މަސައްކަތްކުރަނީ…",a_fail:"މި ފައިލް ކިޔޭކަށް ނެތް",a_c1:"PDF → Word",a_c2:"Word → PDF",a_c3:"ފޮޓޯ → PDF",a_c4:"PDF → ފޮޓޯ",a_c5:"PDF → ލިޔުން",a_c6:"ފޮޓޯ ބަދަލުކުރޭ",a_go:"ބަދަލުކުރޭ",a_dl:"ޑައުންލޯޑް",a_tpl:["ކްލާސިކް","މޮޑަރން","އެސޭ","ކުލަވަރު","ލެބް ރިޕޯޓް","ނޯޓްސް"],a_ph:"މިތާނގައި ލިޔޭ…",a_hint:"Word ފައިލްގެ ފޮޓޯ ބެހެއްޓޭނެ. ސްކޭންކޮށްފައިވާ PDF ގައި ލިޔުމެއް ނެތުމުން ޕޭޖުގެ ފޮޓޯ ގޮތުގައި އެތެރެވޭނެ.",a_hint2:"ހުރިހާ ބަދަލުތަކެއް ކުރެވެނީ ތިބާގެ ޑިވައިސްގައި. ފައިލް އަޕްލޯޑެއް ނުކުރެވޭ."});
 const TP=["classic","modern","essay","poster","lab","notes"],LSA="dv-asg",CT=["c1","c2","c3","c4","c5","c6"],CA={c1:".pdf",c2:".docx",c3:"image/*",c4:".pdf",c5:".pdf",c6:"image/*"};
 const AS={list:[],cur:null,imgs:{},view:"list",tab:"edit",conv:"",loaded:false,T:null};
 const fsA=()=>fb.fs.collection("users").doc(fbUser.uid).collection("assignments"),cloud=()=>!!(fb&&fbUser);
@@ -1654,64 +1659,78 @@ function asgReset(){AS.loaded=false;AS.cur=null;AS.view="list";if(current==="asg
 async function aLoad(){try{AS.list=cloud()?(await fsA().get()).docs.map(d=>({id:d.id,...d.data()})):JSON.parse(localStorage.getItem(LSA)||"[]")}catch(e){AS.list=[]}AS.list.sort((a,b)=>(b.upd||0)-(a.upd||0));AS.loaded=true}
 async function aShow(){if(!AS.loaded)await aLoad();aRender()}
 const qs=()=>{clearTimeout(AS.T);AS.T=setTimeout(aSave,1000)};
-async function aSave(){const a=AS.cur;if(!a)return;a.upd=Date.now();const m={title:a.title||"",tpl:a.tpl,bj:JSON.stringify(a.b),upd:a.upd},it={...m,id:a.id};
+function sync(){const e=$("#ed");if(e&&AS.cur){AS.cur.h=e.innerHTML.replace(/ src="data:[^"]*"/g,"");AS.cur.title=$("#aT").textContent.trim()}}
+async function aSave(){const a=AS.cur;if(!a)return;sync();a.upd=Date.now();const m={title:a.title||"",tpl:a.tpl,h:a.h||"",upd:a.upd},it={...m,id:a.id};
   AS.list=AS.list.filter(x=>x.id!==a.id);AS.list.unshift(cloud()?it:{...it,imgs:AS.imgs});
   try{if(cloud()){const r=fsA().doc(a.id);await r.set(m);for(const id of a.newImgs.splice(0))await r.collection("imgs").doc(id).set({d:AS.imgs[id]})}
     else localStorage.setItem(LSA,JSON.stringify(AS.list));
     const s=$("#asgSt");if(s)s.textContent="✓ "+t("saved")}catch(e){console.error(e);toast(t("saveFail"))}}
 async function aOpen(id){const a=AS.list.find(x=>x.id===id);if(!a)return;
   try{AS.imgs=cloud()?Object.fromEntries((await fsA().doc(id).collection("imgs").get()).docs.map(d=>[d.id,d.data().d])):a.imgs||{}}catch(e){AS.imgs={}}
-  AS.cur={id:a.id,title:a.title||"",tpl:a.tpl||"classic",b:JSON.parse(a.bj||"[]"),newImgs:[]};AS.view="edit";AS.tab="edit";aRender()}
+  AS.cur={id:a.id,title:a.title||"",tpl:a.tpl||"classic",h:a.h??b2h(JSON.parse(a.bj||"[]")),newImgs:[]};AS.view="edit";AS.tab="edit";aRender()}
 async function aDel(id){try{if(cloud()){const r=fsA().doc(id);for(const d of (await r.collection("imgs").get()).docs)await d.ref.delete();await r.delete()}
   else localStorage.setItem(LSA,JSON.stringify(AS.list.filter(x=>x.id!==id)));AS.list=AS.list.filter(x=>x.id!==id)}catch(e){toast(t("delFail"))}}
 /* pictures are shrunk so each fits a Firestore document */
 async function pic(b,max=1200){const m=await createImageBitmap(b);let s=Math.min(1,max/Math.max(m.width,m.height)),q=.82,d;
   for(;;){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(m.width*s));c.height=Math.max(1,Math.round(m.height*s));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",q);if(d.length<7e5||s<.25)return d;s*=.8;q=Math.max(.5,q-.08)}}
 async function addImg(b,max){const id=uid();AS.imgs[id]=await pic(b,max);if(AS.cur)AS.cur.newImgs.push(id);return id}
-/* ---- readers: PDF / Word / text -> blocks ---- */
+/* ---- readers: PDF / Word / text -> HTML ---- */
+const tx=s=>esc(s).replace(/\n/g,"<br>"),imgH=id=>`<p><img data-i="${id}"></p>`,gh=h=>h.replace(/<img data-i="(\w+)"[^>]*>/g,(m,i)=>`<img data-i="${i}" src="${AS.imgs[i]||""}">`);
+const b2h=b=>b.map(x=>x.t==="h"?`<h2>${esc(x.v)}</h2>`:x.t==="p"?`<p>${tx(x.v)}</p>`:x.t==="l"?`<ul>${x.v.split("\n").filter(Boolean).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:imgH(x.id)+(x.c?`<p>${esc(x.c)}</p>`:"")).join("");
 async function pcv(pg,sc){const v=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;return c}
 const pdfOpen=async f=>(await loadPdfJs()).getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
-async function gfx(pg){const o=await pg.getOperatorList(),O=window.pdfjsLib.OPS;let n=0;o.fnArray.forEach(f=>{n+=(f===O.paintImageXObject||f===O.paintInlineImageXObject||f===O.paintJpegXObject)?20:f===O.constructPath?1:0});return n>=20}
-async function pdfBlocks(f,mode){const doc=await pdfOpen(f),B=[];
+async function gfx(pg){const o=await pg.getOperatorList(),O=window.pdfjsLib.OPS;return o.fnArray.some(f=>f===O.paintImageXObject||f===O.paintInlineImageXObject||f===O.paintJpegXObject)}
+async function pdfHtml(f,mode){const doc=await pdfOpen(f);let h="";
   for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);
-    if(mode!==2){let p="";for(const l of await pageLines(pg)){if(!p&&l.length<45&&!/[.!?:؟,،]$/.test(l)){B.push({t:"h",v:l});continue}p+=(p?" ":"")+l;if(/[.!?:؟]$/.test(l)){B.push({t:"p",v:p});p=""}}if(p)B.push({t:"p",v:p})}
-    if(mode===1||mode===2||(mode===3&&await gfx(pg)))B.push({t:"i",id:await addImg(await blob(await pcv(pg,1.5),"image/jpeg",.85),1400),c:""})}
-  return!B.length&&mode!==2?pdfBlocks(f,2):B}
-async function docBlocks(f){await loadScript(CDN+"mammoth/1.6.0/mammoth.browser.min.js");
-  const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()},{convertImage:mammoth.images.imgElement(async im=>({src:"data:"+im.contentType+";base64,"+await im.read("base64")}))}),B=[];
+    if(mode!==2){let p="";const fl=()=>{if(p)h+=`<p>${esc(p)}</p>`;p=""};for(const l of await pageLines(pg)){if(!p&&l.length<45&&!/[.!?:؟,،]$/.test(l)){h+=`<h2>${esc(l)}</h2>`;continue}p+=(p?" ":"")+l;if(/[.!?:؟]$/.test(l))fl()}fl()}
+    if(mode===1||mode===2||(mode===3&&await gfx(pg)))h+=imgH(await addImg(await blob(await pcv(pg,1.5),"image/jpeg",.85),1400))}
+  return h||(mode!==2?pdfHtml(f,2):"")}
+const inl=n=>[...n.childNodes].map(c=>c.nodeType===3?esc(c.nodeValue):/^(STRONG|B)$/.test(c.tagName)?`<b>${inl(c)}</b>`:/^(EM|I)$/.test(c.tagName)?`<i>${inl(c)}</i>`:c.tagName==="U"?`<u>${inl(c)}</u>`:c.tagName==="BR"?"<br>":c.tagName==="IMG"?"":inl(c)).join("");
+async function docHtml(f){await loadScript(CDN+"mammoth/1.6.0/mammoth.browser.min.js");
+  const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()},{convertImage:mammoth.images.imgElement(async im=>({src:"data:"+im.contentType+";base64,"+await im.read("base64")}))});let h="";
   for(const e of new DOMParser().parseFromString(r.value,"text/html").body.children){const g=e.tagName;
-    if(/^H\d$/.test(g))B.push({t:"h",v:e.textContent});
-    else if(g==="UL"||g==="OL")B.push({t:"l",v:[...e.children].map(x=>x.textContent).join("\n")});
-    else if(g==="TABLE")B.push({t:"p",v:[...e.rows].map(r=>[...r.cells].map(c=>c.textContent).join(" | ")).join("\n")});
-    else{let tx="";for(const c of e.childNodes){if(c.tagName==="IMG"){if(tx.trim())B.push({t:"p",v:tx.trim()});tx="";try{B.push({t:"i",id:await addImg(await(await fetch(c.src)).blob()),c:""})}catch(x){}}else tx+=c.textContent}
-      if(tx.trim())B.push({t:"p",v:tx.trim()})}}
-  return B}
-async function imp(files,mode){const a=AS.cur,st=$("#asgSt");
-  for(const f of files){const e=f.name.split(".").pop().toLowerCase();st.textContent=t("a_busy");
-    try{a.b.push(...(e==="pdf"?await pdfBlocks(f,mode):e==="docx"?await docBlocks(f):f.type.startsWith("image/")?[{t:"i",id:await addImg(f),c:""}]:(await f.text()).split(/\n\s*\n/).map(v=>v.trim()).filter(Boolean).map(v=>({t:"p",v}))));
+    if(/^H\d$/.test(g))h+=`<h2>${inl(e)}</h2>`;
+    else if(g==="UL"||g==="OL")h+=`<${g.toLowerCase()}>${[...e.children].map(x=>`<li>${inl(x)}</li>`).join("")}</${g.toLowerCase()}>`;
+    else if(g==="TABLE")h+=`<table>${[...e.rows].map(r=>`<tr>${[...r.cells].map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</table><p><br></p>`;
+    else{const t0=inl(e);if(t0.trim())h+=`<p>${t0}</p>`;for(const c of e.querySelectorAll("img")){try{h+=imgH(await addImg(await(await fetch(c.src)).blob()))}catch(x){}}}}
+  return h}
+async function imp(files,mode){const a=AS.cur;sync();$("#asgSt").textContent=t("a_busy");
+  for(const f of files){const e=f.name.split(".").pop().toLowerCase();
+    try{a.h+=e==="pdf"?await pdfHtml(f,mode):e==="docx"?await docHtml(f):f.type.startsWith("image/")?imgH(await addImg(f)):(await f.text()).split(/\n\s*\n/).map(v=>v.trim()).filter(Boolean).map(v=>`<p>${tx(v)}</p>`).join("");
       if(!a.title)a.title=f.name.replace(/\.[^.]+$/,"")}catch(x){console.error(x);toast(t("a_fail"))}}
   qs();aRender()}
-/* ---- templates / preview / print ---- */
-function sheet(a,imgs){const bl=a.b.map(b=>b.t==="h"?`<h2 dir="auto">${esc(b.v)}</h2>`:b.t==="p"?`<p dir="auto">${esc(b.v)}</p>`:b.t==="l"?`<ul dir="auto">${b.v.split("\n").filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<figure><img src="${imgs[b.id]||""}"><figcaption dir="auto">${esc(b.c||"")}</figcaption></figure>`).join("");
-  return`<article class="sheet tp-${a.tpl||"classic"}"><header><h1 dir="auto">${esc(a.title||"")}</h1></header>${bl}</article>`}
+/* ---- templates / print ---- */
+const sheet=(a,ed)=>`<article class="sheet tp-${a.tpl||"classic"}"><header><h1 dir="auto"${ed?` id="aT" contenteditable="true" data-ph="${t("a_title")}"`:""}>${esc(a.title||"")}</h1></header><div dir="auto"${ed?` id="ed" contenteditable="true" data-ph="${t("a_ph")}"`:""}>${gh(a.h||"")}</div></article>`;
 function prn(html){let h=$("#prnHost");if(!h){h=document.createElement("div");h.id="prnHost";document.body.appendChild(h);addEventListener("afterprint",()=>document.body.classList.remove("prn"))}h.innerHTML=html;document.body.classList.add("prn");window.print()}
-/* ---- Word (.docx) writer ---- */
-async function docx(a,imgs){await loadScript(CDN+"jszip/3.10.1/jszip.min.js");const z=new JSZip(),rel=[],AC={classic:"222222",modern:"2747A6",essay:"000000",poster:"7B4DFF",lab:"222222",notes:"2747A6"}[a.tpl]||"222222",FN=/classic|essay/.test(a.tpl)?"Times New Roman":"Calibri";
-  const X=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-  const P=(s,st)=>{const r=/[\u0590-\u08FF]/.test(s);return`<w:p><w:pPr>${st?`<w:pStyle w:val="${st}"/>`:""}${r?"<w:bidi/>":""}</w:pPr>${String(s).split("\n").map((l,i)=>`<w:r>${r?'<w:rPr><w:rFonts w:cs="Faruma"/><w:rtl/></w:rPr>':""}${i?"<w:br/>":""}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join("")}</w:p>`};
-  let body=P(a.title||"","Title"),n=0;
-  for(const b of a.b){if(b.t==="h")body+=P(b.v,"Heading1");else if(b.t==="p")body+=P(b.v);else if(b.t==="l")body+=b.v.split("\n").filter(Boolean).map(x=>P("• "+x)).join("");
-    else{const d=imgs[b.id];if(!d)continue;const im=await loadImg(d),k=++n,w=Math.min(im.width*9525,5.8e6),h=Math.round(w*im.height/im.width);
-      z.file(`word/media/i${k}.jpg`,d.split(",")[1],{base64:true});rel.push(`<Relationship Id="rI${k}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/i${k}.jpg"/>`);
-      body+=`<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${w}" cy="${h}"/><wp:docPr id="${k}" name="i${k}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${k}" name="i${k}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rI${k}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-      if(b.c)body+=P(b.c)}}
-  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',W="http://schemas.openxmlformats.org/wordprocessingml/2006/main",R="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+/* ---- Word (.docx) writer: real editable text ---- */
+async function docx(a,imgs){await loadScript(CDN+"jszip/3.10.1/jszip.min.js");const z=new JSZip(),rel=[],AC={classic:"222222",modern:"2747A6",essay:"000000",poster:"7B4DFF",lab:"222222",notes:"2747A6"}[a.tpl]||"222222",FN=/classic|essay/.test(a.tpl)?"Times New Roman":"Calibri";let n=0;
+  const X=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])),rtl=s=>/[\u0590-\u08FF]/.test(s);
+  const R=(s,f)=>`<w:r><w:rPr>${rtl(s)?'<w:rFonts w:cs="Faruma"/>':""}${f.b?"<w:b/><w:bCs/>":""}${f.i?"<w:i/><w:iCs/>":""}${f.u?'<w:u w:val="single"/>':""}${rtl(s)?"<w:rtl/>":""}</w:rPr><w:t xml:space="preserve">${X(s)}</w:t></w:r>`;
+  const runs=(el,f={})=>[...el.childNodes].map(c=>{if(c.nodeType===3)return c.nodeValue?R(c.nodeValue,f):"";const g=c.tagName;if(g==="BR")return"<w:r><w:br/></w:r>";if(g==="IMG")return"";return runs(c,{b:f.b||/^(B|STRONG|H\d)$/.test(g)&&!/^H\d$/.test(g),i:f.i||/^(I|EM)$/.test(g),u:f.u||g==="U"})}).join("");
+  const P=(el,o={})=>{const r=rtl(el.textContent||""),al=(el.style&&el.style.textAlign)||"",jc=al==="center"?"center":al==="justify"?"both":al==="left"||al==="right"?(r?(al==="left"?"right":"left"):al):"";return`<w:p><w:pPr>${o.st?`<w:pStyle w:val="${o.st}"/>`:""}${r?"<w:bidi/>":""}${o.ind||""}${jc?`<w:jc w:val="${jc}"/>`:""}</w:pPr>${o.pre||""}${runs(el)}</w:p>`};
+  const IM=async d=>{const im=await loadImg(d),k=++n,w=Math.min(im.width*9525,5.8e6),h=Math.round(w*im.height/im.width);z.file(`word/media/i${k}.jpg`,d.split(",")[1],{base64:true});rel.push(`<Relationship Id="rI${k}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/i${k}.jpg"/>`);
+    return`<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${w}" cy="${h}"/><wp:docPr id="${k}" name="i${k}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${k}" name="i${k}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rI${k}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`};
+  const imgsOf=async el=>{let o="";for(const i of el.querySelectorAll("img")){const d=imgs[i.dataset.i]||(/^data:/.test(i.getAttribute("src")||"")?i.getAttribute("src"):"");if(d)o+=await IM(d)}return o};
+  const BLK=/^(P|DIV|H[1-6]|UL|OL|TABLE|BLOCKQUOTE)$/;
+  async function walk(el){let o="",w=null;const fl=async()=>{if(w){if(w.textContent.trim())o+=P(w);o+=await imgsOf(w);w=null}};
+    for(const c of el.childNodes){const g=c.tagName||"";
+      if(!BLK.test(g)){(w=w||document.createElement("p")).appendChild(c.cloneNode(true));continue}
+      await fl();
+      if(g==="UL"||g==="OL"){let k=0;for(const li of c.children){k++;o+=P(li,{ind:'<w:ind w:left="720" w:hanging="360"/>',pre:`<w:r><w:t xml:space="preserve">${g==="UL"?"• ":k+". "}</w:t></w:r>`})}}
+      else if(g==="TABLE"){const rows=[...c.rows],nc=Math.max(1,...rows.map(r=>r.cells.length)),cw=Math.floor(9600/nc);
+        o+=`<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join("")}</w:tblBorders></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${cw}"/>`.repeat(nc)}</w:tblGrid>${rows.map(r=>`<w:tr>${[...r.cells].map(d=>`<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P(d)}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`}
+      else if(g==="DIV"&&c.querySelector("p,div,ul,ol,table,h1,h2,h3"))o+=await walk(c);
+      else{if(c.textContent.trim())o+=P(c,/^H1$/.test(g)?{st:"Heading1"}:/^H[2-6]$/.test(g)?{st:"Heading2"}:{});o+=await imgsOf(c)}}
+    await fl();return o}
+  const T=document.createElement("p");T.textContent=a.title||"";
+  const body=P(T,{st:"Title"})+await walk(new DOMParser().parseFromString("<body>"+(a.h||"")+"</body>","text/html").body);
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',W="http://schemas.openxmlformats.org/wordprocessingml/2006/main",RN="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
   z.file("[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
-  z.file("_rels/.rels",H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rD" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`);
-  z.file("word/_rels/document.xml.rels",H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rS" Type="${R}/styles" Target="styles.xml"/>${rel.join("")}</Relationships>`);
+  z.file("_rels/.rels",H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rD" Type="${RN}/officeDocument" Target="word/document.xml"/></Relationships>`);
+  z.file("word/_rels/document.xml.rels",H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rS" Type="${RN}/styles" Target="styles.xml"/>${rel.join("")}</Relationships>`);
   const hd=(id,nm,sz,sp)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${nm}"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing ${sp}/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${AC}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr></w:style>`;
-  z.file("word/styles.xml",H+`<w:styles xmlns:w="${W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${FN}" w:hAnsi="${FN}" w:cs="Faruma"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${hd("Title","Title",52,'w:after="240"')}${hd("Heading1","heading 1",32,'w:before="240" w:after="80"')}</w:styles>`);
-  z.file("word/document.xml",H+`<w:document xmlns:w="${W}" xmlns:r="${R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+  z.file("word/styles.xml",H+`<w:styles xmlns:w="${W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${FN}" w:hAnsi="${FN}" w:cs="Faruma"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${hd("Title","Title",52,'w:after="240"')}${hd("Heading1","heading 1",32,'w:before="240" w:after="80"')}${hd("Heading2","heading 2",26,'w:before="200" w:after="60"')}</w:styles>`);
+  z.file("word/document.xml",H+`<w:document xmlns:w="${W}" xmlns:r="${RN}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
   return z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
 /* ---- converter ---- */
 async function runConv(files){const k=AS.conv,o=$("#cvOut"),keep=AS.imgs,out=[];if(!files.length)return;o.textContent=t("a_busy");AS.imgs={};
@@ -1720,41 +1739,46 @@ async function runConv(files){const k=AS.conv,o=$("#cvOut"),keep=AS.imgs,out=[];
       ims.forEach((im,i)=>{const L=im.width>im.height,W=L?297:210,H=L?210:297,s=Math.min((W-16)/im.width,(H-16)/im.height),w=im.width*s,h=im.height*s;if(!i)P=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:L?"l":"p"});else P.addPage("a4",L?"l":"p");P.addImage(im.src,"JPEG",(W-w)/2,(H-h)/2,w,h)});
       out.push([P.output("blob"),"pictures.pdf"])}
     else for(const f of files){const n=f.name.replace(/\.[^.]+$/,"");
-      if(k==="c1")out.push([await docx({title:n,tpl:"classic",b:await pdfBlocks(f,+$("#pm").value)},AS.imgs),n+".docx"]);
-      else if(k==="c2")prn(sheet({title:"",tpl:"classic",b:await docBlocks(f)},AS.imgs));
+      if(k==="c1")out.push([await docx({title:n,tpl:"classic",h:await pdfHtml(f,+$("#pm").value)},AS.imgs),n+".docx"]);
+      else if(k==="c2")prn(sheet({title:"",tpl:"classic",h:await docHtml(f)},0));
       else if(k==="c4"){const doc=await pdfOpen(f),bl=[];for(let i=1;i<=doc.numPages;i++)bl.push(await blob(await pcv(await doc.getPage(i),2),"image/png"));
         if(bl.length===1)out.push([bl[0],n+".png"]);else{await loadScript(CDN+"jszip/3.10.1/jszip.min.js");const z=new JSZip();bl.forEach((b,i)=>z.file(`${n}-${i+1}.png`,b));out.push([await z.generateAsync({type:"blob"}),n+".zip"])}}
-      else if(k==="c5"){const doc=await pdfOpen(f),tx=[];for(let i=1;i<=doc.numPages;i++)tx.push((await pageLines(await doc.getPage(i))).join("\n"));out.push([new Blob([tx.join("\n\n")],{type:"text/plain"}),n+".txt"])}
+      else if(k==="c5"){const doc=await pdfOpen(f),tt=[];for(let i=1;i<=doc.numPages;i++)tt.push((await pageLines(await doc.getPage(i))).join("\n"));out.push([new Blob([tt.join("\n\n")],{type:"text/plain"}),n+".txt"])}
       else if(k==="c6"){const m=await createImageBitmap(f),mx=+$("#mx").value||1600,s=Math.min(1,mx/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=Math.round(m.width*s);c.height=Math.round(m.height*s);const x=c.getContext("2d"),ty=$("#fm").value;if(ty==="jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(m,0,0,c.width,c.height);out.push([await blob(c,"image/"+ty,.85),n+"."+(ty==="jpeg"?"jpg":ty)])}}
   }catch(e){console.error(e);AS.imgs=keep;o.textContent=t("a_fail");return}
   AS.imgs=keep;o.innerHTML="";out.forEach(([b,n])=>{const a=document.createElement("a");a.className="btn primary";a.download=n;a.href=URL.createObjectURL(b);a.textContent=t("a_dl")+" "+n;o.appendChild(a)})}
 /* ---- screens ---- */
-const bk=(b,i)=>`<div class="ab" data-i="${i}"><div class="abh"><b>${t("a_"+b.t)}</b><span><button data-a="up">↑</button><button data-a="dn">↓</button><button data-a="rm">✕</button></span></div>${b.t==="i"?`<img src="${AS.imgs[b.id]||""}"><input data-k="c" dir="auto" value="${esc(b.c)}">`:b.t==="h"?`<input data-k="v" dir="auto" value="${esc(b.v)}">`:`<textarea data-k="v" dir="auto" rows="${b.t==="l"?4:5}" placeholder="${t("a_ph")}">${esc(b.v)}</textarea>`}</div>`;
-function aRender(){const R=$("#asgRoot"),a=AS.cur,v=AS.view,top=`<div class="seg"><button data-a="v" data-v="list" aria-pressed="${v!=="conv"}">${t("a_list")}</button><button data-a="v" data-v="conv" aria-pressed="${v==="conv"}">${t("a_conv")}</button></div>`,pm=`<select id="pm" class="search plain" style="flex:0 1 240px"><option value="3">${t("a_pm3")}</option><option value="0">${t("a_pm0")}</option><option value="1">${t("a_pm1")}</option><option value="2">${t("a_pm2")}</option></select>`;
-  if(v==="edit"&&a){R.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn" data-a="back">←</button><input id="aT" class="search plain" dir="auto" placeholder="${t("a_title")}" value="${esc(a.title)}"><span id="asgSt" class="note"></span></div>
+function aRender(){const R=$("#asgRoot"),a=AS.cur,v=AS.view,top=`<div class="seg"><button data-a="v" data-v="list" aria-pressed="${v!=="conv"}">${t("a_list")}</button><button data-a="v" data-v="conv" aria-pressed="${v==="conv"}">${t("a_conv")}</button></div>`,pm=`<select id="pm" class="search plain" style="flex:0 1 250px"><option value="0">${t("a_pm0")}</option><option value="3">${t("a_pm3")}</option><option value="1">${t("a_pm1")}</option><option value="2">${t("a_pm2")}</option></select>`;
+  if(v==="edit"&&a){R.innerHTML=`<div class="row" style="margin-bottom:8px"><button class="btn" data-a="back">←</button><span id="asgSt" class="note"></span><span style="flex:1"></span><button class="btn primary" data-a="word">Word</button><button class="btn" data-a="print">PDF</button></div>
 <div class="tpls">${TP.map((k,i)=>`<button class="tpc${a.tpl===k?" on":""}" data-a="tp" data-v="${k}"><div class="m"><article class="sheet tp-${k}"><header><h1>Aa</h1></header><h2>▬▬▬</h2><p>▬▬▬ ▬▬ ▬▬▬▬<br>▬▬▬▬ ▬▬▬ ▬▬</p></article></div>${t("a_tpl")[i]}</button>`).join("")}</div>
-<div class="seg"><button data-a="tab" data-v="edit" aria-pressed="${AS.tab==="edit"}">${t("edit")}</button><button data-a="tab" data-v="prev" aria-pressed="${AS.tab==="prev"}">${t("a_prev")}</button></div>`+
-    (AS.tab==="prev"?`<div class="row" style="margin-bottom:12px"><button class="btn primary" data-a="print">${t("a_pdf")}</button><button class="btn" data-a="word">Word</button></div>${sheet(a,AS.imgs)}`:
-    `${a.b.map(bk).join("")}<div class="row" style="margin:6px 0 14px">${["h","p","l"].map(k=>`<button class="btn" data-a="add" data-v="${k}">+ ${t("a_"+k)}</button>`).join("")}</div><div class="setup"><div class="row"><label class="btn primary">${t("a_up")}<input id="aUp" type="file" multiple accept=".pdf,.docx,.txt,.md,image/*" class="sr"></label>${pm}</div><p class="hint" style="margin:10px 0 0">${t("a_hint")}</p></div>`);return}
-  if(v==="conv"){const ac=CA[AS.conv];R.innerHTML=top+`<p class="hint">${t("a_hint2")}</p><div class="cvt">${CT.map(c=>`<button class="btn${AS.conv===c?" primary":""}" data-a="ck" data-v="${c}">${t("a_"+c)}</button>`).join("")}</div>`+(AS.conv?`<div class="setup"><div class="row"><input id="cvF" type="file" multiple accept="${ac}">${AS.conv==="c1"?pm:""}${AS.conv==="c6"?`<select id="fm" class="search plain" style="flex:0 1 110px"><option>jpeg</option><option>png</option><option>webp</option></select><input id="mx" class="search plain num" type="number" value="1600" style="flex:0 1 110px">`:""}<button class="btn primary" data-a="run">${t("a_go")}</button></div><div id="cvOut"></div></div>`:"");return}
+<div class="tb"><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><button data-f="H2">H</button><button data-f="P">¶</button><button data-c="insertUnorderedList">•</button><button data-c="insertOrderedList">1.</button><button data-c="justifyLeft">⇤</button><button data-c="justifyCenter">≡</button><button data-c="justifyRight">⇥</button><label>🖼<input id="aPic" type="file" accept="image/*" class="sr"></label><button data-a="tbl">▦</button></div>
+${sheet(a,1)}
+<div class="setup" style="margin-top:14px"><div class="row"><label class="btn primary">${t("a_up")}<input id="aUp" type="file" multiple accept=".pdf,.docx,.txt,.md,image/*" class="sr"></label>${pm}</div><p class="hint" style="margin:10px 0 0">${t("a_hint")}</p></div>`;
+    try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(e){}return}
+  if(v==="conv"){R.innerHTML=top+`<p class="hint">${t("a_hint2")}</p><div class="cvt">${CT.map(c=>`<button class="btn${AS.conv===c?" primary":""}" data-a="ck" data-v="${c}">${t("a_"+c)}</button>`).join("")}</div>`+(AS.conv?`<div class="setup"><div class="row"><input id="cvF" type="file" multiple accept="${CA[AS.conv]}">${AS.conv==="c1"?pm:""}${AS.conv==="c6"?`<select id="fm" class="search plain" style="flex:0 1 110px"><option>jpeg</option><option>png</option><option>webp</option></select><input id="mx" class="search plain num" type="number" value="1600" style="flex:0 1 110px">`:""}<button class="btn primary" data-a="run">${t("a_go")}</button></div><div id="cvOut"></div></div>`:"");return}
   R.innerHTML=top+`<div class="row" style="margin-bottom:12px"><button class="btn primary" data-a="new">${t("a_new")}</button></div>`+(AS.list.length?AS.list.map(x=>`<div class="rcard" style="margin-bottom:8px"><button class="rt" style="border:0;background:none;text-align:start;color:inherit" data-a="open" data-id="${x.id}"><b dir="auto">${esc(x.title||"—")}</b><small>${t("a_tpl")[Math.max(0,TP.indexOf(x.tpl))]} · ${new Date(x.upd||0).toLocaleDateString()}</small></button><button class="btn" data-a="del" data-id="${x.id}">✕</button></div>`).join(""):`<div class="empty"><p>${t("a_empty")}</p></div>`)}
-$("#asgRoot").onclick=async e=>{const el=e.target.closest("[data-a]");if(!el)return;const k=el.dataset.a,v=el.dataset.v,ab=el.closest(".ab"),i=ab?+ab.dataset.i:-1,a=AS.cur;
+const R0=$("#asgRoot"),ins=h=>{const e=$("#ed");e.focus();if(AS.rg){const s=getSelection();s.removeAllRanges();s.addRange(AS.rg)}document.execCommand("insertHTML",false,h);qs()};
+document.addEventListener("selectionchange",()=>{const s=getSelection(),e=$("#ed");if(e&&s.rangeCount&&e.contains(s.anchorNode))AS.rg=s.getRangeAt(0)});
+R0.onmousedown=e=>{if(e.target.closest(".tb button"))e.preventDefault()};
+R0.onclick=async e=>{const c=e.target.closest("[data-c],[data-f]");if(c){document.execCommand(c.dataset.f?"formatBlock":c.dataset.c,false,c.dataset.f||null);qs();return}
+  const el=e.target.closest("[data-a]");if(!el)return;const k=el.dataset.a,v=el.dataset.v,a=AS.cur;
   if(k==="v"){AS.view=v;aRender()}
-  else if(k==="new"){AS.cur={id:uid(),title:"",tpl:"classic",b:[],newImgs:[]};AS.imgs={};AS.view="edit";AS.tab="edit";aRender()}
+  else if(k==="new"){AS.cur={id:uid(),title:"",tpl:"classic",h:"",newImgs:[]};AS.imgs={};AS.view="edit";aRender()}
   else if(k==="open")await aOpen(el.dataset.id);
   else if(k==="del"){if(!confirm(t("a_del")))return;await aDel(el.dataset.id);aRender()}
-  else if(k==="back"){if(a&&(a.title||a.b.length)){clearTimeout(AS.T);await aSave()}AS.cur=null;AS.view="list";aRender()}
-  else if(k==="tp"){a.tpl=v;qs();aRender()}
-  else if(k==="tab"){AS.tab=v;aRender()}
-  else if(k==="add"){a.b.push({t:v,v:""});qs();aRender()}
-  else if(k==="up"||k==="dn"){const j=k==="up"?i-1:i+1;if(j>=0&&j<a.b.length){[a.b[i],a.b[j]]=[a.b[j],a.b[i]];qs();aRender()}}
-  else if(k==="rm"){a.b.splice(i,1);qs();aRender()}
-  else if(k==="print")prn(sheet(a,AS.imgs));
-  else if(k==="word"){toast(t("a_busy"));dl(await docx(a,AS.imgs),(a.title||"assignment")+".docx")}
+  else if(k==="back"){sync();if(a&&(a.title||a.h)){clearTimeout(AS.T);await aSave()}AS.cur=null;AS.view="list";aRender()}
+  else if(k==="tp"){sync();a.tpl=v;qs();aRender()}
+  else if(k==="tbl")ins("<table>"+"<tr><td><br></td><td><br></td><td><br></td></tr>".repeat(3)+"</table><p><br></p>");
+  else if(k==="print"){sync();prn(sheet(a,0))}
+  else if(k==="word"){sync();toast(t("a_busy"));dl(await docx(a,AS.imgs),(a.title||"assignment")+".docx")}
   else if(k==="ck"){AS.conv=v;aRender()}
   else if(k==="run")runConv([...$("#cvF").files])};
-$("#asgRoot").oninput=e=>{const x=e.target,ab=x.closest(".ab");if(x.id==="aT"){AS.cur.title=x.value;qs()}else if(ab&&x.dataset.k){AS.cur.b[+ab.dataset.i][x.dataset.k]=x.value;qs()}};
-$("#asgRoot").onchange=e=>{if(e.target.id==="aUp"){const f=[...e.target.files];e.target.value="";imp(f,+$("#pm").value)}};
+R0.oninput=e=>{const x=e.target;if(x.id==="aT"||x.closest("#ed")){if(x.closest("#ed"))$("#ed").querySelectorAll("p,h1,h2,h3,li,div,td").forEach(n=>{if(!n.hasAttribute("dir"))n.dir="auto"});qs()}};
+R0.onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="aT"){e.preventDefault();$("#ed").focus()}};
+R0.onpaste=async e=>{if(!e.target.closest("#ed"))return;e.preventDefault();const d=e.clipboardData,fs=[...d.files].filter(f=>f.type.startsWith("image/"));
+  if(fs.length){for(const f of fs){const id=await addImg(f);ins(`<img data-i="${id}" src="${AS.imgs[id]}">`)}}else document.execCommand("insertText",false,d.getData("text/plain"))};
+R0.onchange=async e=>{const x=e.target;if(x.id==="aUp"){const f=[...x.files];x.value="";imp(f,+$("#pm").value)}
+  else if(x.id==="aPic"){for(const f of x.files){try{const id=await addImg(f);ins(`<img data-i="${id}" src="${AS.imgs[id]}">`)}catch(er){toast(t("a_fail"))}}x.value=""}};
 
 function renderAllStatic(){renderStats();renderList();if(current==="flash"&&!fDeck.length)flashStart()}
 if(fbOn()){applyLang();startFirebase()}
